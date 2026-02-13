@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wollen wir zusammen sein? Bitte? ❤️</title>
+
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        font-family: 'Segoe UI', sans-serif;
+        overflow: hidden;
+        color: white;
+        text-align: center;
+        position: relative;
+      }
+
+      h1 {
+        margin-top: 15vh;
+        font-size: 2.5rem;
+      }
+
+      button {
+        padding: 15px 35px;
+        font-size: 18px;
+        border: none;
+        border-radius: 40px;
+        cursor: pointer;
+        position: fixed;
+        transition: 0.2s ease;
+      }
+
+      #yesBtn {
+        background-color: #ff2e63;
+        left: 40%;
+        top: 55%;
+        z-index: 2;
+      }
+
+      #noBtn {
+        background-color: #333;
+        left: 55%;
+        top: 55%;
+        z-index: 2;
+      }
+
+      .celebration {
+        display: none;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 3;
+      }
+
+      .celebration h2 {
+        font-size: 3rem;
+        margin-bottom: 20px;
+      }
+
+      .celebration img {
+        width: 300px;
+        max-width: 90vw;
+        border-radius: 20px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1 id="question">Wollen wir zusammen sein? Bitte? 💖</h1>
+
+    <button id="yesBtn">Ja  💘</button>
+    <button id="noBtn">Nein💔</button>
+
+    <div class="celebration" id="celebration">
+      <h2>SIE SAGTE JA!!! 😭❤️🔥</h2>
+      <!-- Celebration GIF -->
+      <img
+        src="https://media.giphy.com/media/111ebonMs90YLu/giphy.gif"
+        alt="Happy Celebration"
+      />
+    </div>
+
+    <!-- Background Music: Careless Whisper middle part -->
+    <audio autoplay loop>
+      <!-- Replace the src with your hosted middle part of Careless Whisper mp3 -->
+      <source
+        src="C:\Users\nuves\Downloads\careless_whisper.mp3"
+        type="audio/mpeg"
+      />
+    </audio>
+
+    <script>
+      const noBtn = document.getElementById('noBtn');
+      const yesBtn = document.getElementById('yesBtn');
+      const celebration = document.getElementById('celebration');
+      const question = document.getElementById('question');
+
+      let yesScale = 1;
+
+      function moveNoButton() {
+        const padding = 20;
+        const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+        const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+        const randomX = Math.random() * maxX;
+        const randomY = Math.random() * maxY;
+
+        noBtn.style.left = randomX + 'px';
+        noBtn.style.top = randomY + 'px';
+
+        // Grow Yes button
+        yesScale += 0.15;
+        yesBtn.style.transform = `scale(${yesScale})`;
+
+        // Take over screen if big enough
+        if (yesScale > 5) {
+          yesBtn.style.width = '100vw';
+          yesBtn.style.height = '100vh';
+          yesBtn.style.left = '0';
+          yesBtn.style.top = '0';
+          yesBtn.style.borderRadius = '0';
+          yesBtn.style.fontSize = '3rem';
+        }
+      }
+
+      document.addEventListener('mousemove', (e) => {
+        const rect = noBtn.getBoundingClientRect();
+        const distance = Math.hypot(
+          e.clientX - (rect.left + rect.width / 2),
+          e.clientY - (rect.top + rect.height / 2)
+        );
+        if (distance < 120) moveNoButton();
+      });
+
+      document.addEventListener('touchmove', moveNoButton);
+
+      yesBtn.addEventListener('click', () => {
+        question.style.display = 'none';
+        noBtn.style.display = 'none';
+        yesBtn.style.display = 'none';
+        celebration.style.display = 'block';
+      });
+    </script>
+  </body>
+</html>
